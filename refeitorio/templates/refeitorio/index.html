@@ -1,0 +1,120 @@
+{% extends "refeitorio/base.html" %}
+
+{% block titulo %}
+Início | Sistema de Controle de Refeições
+{% endblock %}
+
+{% block conteudo %}
+
+<section class="mb-5">
+
+    <div class="text-center py-5">
+
+        <span class="badge rounded-pill text-bg-light border px-3 py-2 mb-3">
+            SISTEMA DE GESTÃO
+        </span>
+
+        <h1 class="fw-bold mb-3" style="color: #1c2d4f;">
+            Bem-vindo(a), {{ user.username }}!
+        </h1>
+
+        <p class="text-secondary fs-5 mx-auto" style="max-width: 650px;">
+            Organize e acompanhe as informações dos alunos e das turmas
+            de forma simples e prática.
+        </p>
+
+    </div>
+
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <div style="height: 2px; background: #dce2eb; flex: 1;"></div>
+        <h2 class="h4 fw-bold mb-0" style="color: #1c2d4f;">
+            Acesso rápido
+        </h2>
+        <div style="height: 2px; background: #dce2eb; flex: 1;"></div>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Cartão de Alunos -->
+
+        <div class="col-lg-6 col-md-6">
+            <div class="card h-100">
+                <div class="card-body p-4">
+
+                    <div class="mb-3">
+                        <span class="fs-1">👨‍🎓</span>
+                    </div>
+
+                    <h3 class="h5 fw-bold" style="color: #1c2d4f;">
+                        Alunos
+                    </h3>
+
+                    <p class="text-secondary">
+                        Cadastre novos alunos, consulte informações
+                        e organize os registros do sistema.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+
+                        <a href="{% url 'aluno_create' %}"
+                           class="btn btn-primary">
+                            + Novo aluno
+                        </a>
+
+                        <a href="{% url 'aluno_list' %}"
+                           class="btn btn-outline-secondary">
+                            Ver alunos
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Cartão de Turmas -->
+
+        <div class="col-lg-6 col-md-6">
+            <div class="card h-100">
+                <div class="card-body p-4">
+
+                    <div class="mb-3">
+                        <span class="fs-1">📚</span>
+                    </div>
+
+                    <h3 class="h5 fw-bold" style="color: #1c2d4f;">
+                        Turmas
+                    </h3>
+
+                    <p class="text-secondary">
+                        Cadastre novas turmas e consulte as informações
+                        das turmas já registradas.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+
+                        <a href="{% url 'turma_create' %}"
+                           class="btn btn-primary">
+                            + Nova turma
+                        </a>
+
+                        <a href="{% url 'turma_list' %}"
+                           class="btn btn-outline-secondary">
+                            Ver turmas
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-5 text-secondary">
+        <small>Utilize os atalhos acima para acessar as funcionalidades do sistema.</small>
+    </div>
+
+</section>
+
+{% endblock %}

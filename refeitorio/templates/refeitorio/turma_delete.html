@@ -1,0 +1,29 @@
+{% extends "refeitorio/base.html" %}
+
+{% block titulo %}
+Excluir Turma
+{% endblock %}
+
+{% block conteudo %}
+
+<h1>Excluir Turma</h1>
+
+<p>
+    Você tem certeza que deseja excluir a turma
+    <b>{{ turma.turma }}</b>?
+</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-danger">
+        Excluir
+    </button>
+
+    <a href="{% url 'turma_list' %}" class="btn btn-primary">
+        Cancelar
+    </a>
+</form>
+
+{% endblock %}
+

@@ -1,0 +1,82 @@
+{% extends "refeitorio/base.html" %}
+
+{% block titulo %}
+Lista de Turmas
+{% endblock %}
+
+{% block conteudo %}
+
+<div class="card">
+    <div class="card-body">
+
+        <h5 class="card-title">Lista de Turmas</h5>
+
+        {% if turmas|length > 0 %}
+
+        <p class="card-text">
+            Aqui está a lista de turmas cadastradas.
+        </p>
+
+        <table class="table table-hover">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Dia da Semana</th>
+                    <th>Turno</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for turma in turmas %}
+
+                <tr>
+                    <td>{{ turma.pk }}</td>
+                    <td>{{ turma.turma }}</td>
+                    <td>{{ turma.dia_semana }}</td>
+                    <td>{{ turma.turno }}</td>
+
+                    <td>
+                        <a href="{% url 'turma_detail' turma.pk %}"
+                           class="btn btn-primary">
+                            Detalhes
+                        </a>
+
+                        <a href="{% url 'turma_update' turma.pk %}"
+                           class="btn btn-success">
+                            Atualizar
+                        </a>
+
+                        <a href="{% url 'turma_delete' turma.pk %}"
+                           class="btn btn-danger">
+                            Excluir
+                        </a>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <div class="text-center mt-5 mb-5">
+            <h5>Nenhuma turma cadastrada ainda.</h5>
+        </div>
+
+        {% endif %}
+
+        <hr>
+
+        <a class="btn btn-primary" href="{% url 'turma_create' %}">
+            Cadastrar Turma
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

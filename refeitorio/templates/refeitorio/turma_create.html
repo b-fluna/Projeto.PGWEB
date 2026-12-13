@@ -1,0 +1,27 @@
+{% extends "refeitorio/base.html" %}
+
+{% block titulo %}
+Cadastro de Turma
+{% endblock %}
+
+{% block conteudo %}
+
+<h1>Cadastro de Turma</h1>
+
+<form action="" method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-success">
+        Salvar
+    </button>
+
+    <a href="{% url 'turma_list' %}" class="btn btn-primary">
+        Cancelar
+    </a>
+
+</form>
+
+{% endblock %}

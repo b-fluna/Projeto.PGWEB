@@ -1,0 +1,33 @@
+{% extends "refeitorio/base.html" %}
+
+{% block titulo %}
+Detalhes da Turma
+{% endblock %}
+
+{% block conteudo %}
+
+<div class="card">
+
+    <div class="card-header">
+        {{ turma.turma }}
+    </div>
+
+    <div class="card-body">
+
+        <p>Código: {{ turma.pk }}</p>
+
+        <p>Nome: {{ turma.turma }}</p>
+
+        <p>Dia da Semana: {{ turma.dia_semana }}</p>
+
+        <p>Turno: {{ turma.turno }}</p>
+
+        <a href="{% url 'turma_list' %}" class="btn btn-primary">
+            Voltar
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

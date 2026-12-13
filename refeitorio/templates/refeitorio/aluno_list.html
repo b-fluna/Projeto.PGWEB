@@ -1,0 +1,86 @@
+{% extends "refeitorio/base.html" %}
+
+{% block titulo %}
+Lista de Alunos
+{% endblock %}
+
+{% block conteudo %}
+
+<div class="card">
+    <div class="card-body">
+
+        <h5 class="card-title">Lista de Alunos</h5>
+
+        {% if alunos|length > 0 %}
+
+        <p class="card-text">
+            Aqui está a lista de alunos cadastrados.
+        </p>
+
+        <table class="table table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Turma</th>
+                    <th>Matrícula</th>
+                    <th>Situação</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for p in alunos %}
+
+                <tr>
+                    <td>{{ p.pk }}</td>
+                    <td>{{ p.nome_aluno }}</td>
+                    <td>{{ p.turma }}</td>
+                    <td>{{ p.matricula }}</td>
+                    <td>{{ p.situacao }}</td>
+
+                    <td>
+                        <a href="{% url 'aluno_detail' p.pk %}"
+                           class="btn btn-primary btn-sm">
+                            Detalhar
+                        </a>
+
+                        <a href="{% url 'aluno_update' p.pk %}"
+                           class="btn btn-success btn-sm">
+                            Atualizar
+                        </a>
+
+                        <a href="{% url 'aluno_delete' p.pk %}"
+                           class="btn btn-danger btn-sm">
+                            Excluir
+                        </a>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <div class="text-center mt-5 mb-5">
+            <h5>Nenhum aluno cadastrado ainda.</h5>
+        </div>
+
+        {% endif %}
+
+        <hr>
+
+        <div class="text-end">
+            <a class="btn btn-primary" href="{% url 'aluno_create' %}">
+                Cadastrar Aluno
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
